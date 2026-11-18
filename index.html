@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسئول علاقات موردين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FC;--card:#fff;--fg:#15223A;--muted:#5C6B85;--line:#D7E1F0;--blue:#0E4DA4;--deep:#0B3D83;--soft:#E8EFFA;--err:#B4541B;--font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.75}
+.in{max-width:720px;margin:0 auto;padding-inline:16px}
+.top{background:#fff;border-bottom:1px solid #E3EAF5}.top .in{padding-block:14px;display:flex;align-items:center;justify-content:space-between}
+.top img{height:46px;display:block}.top span{font-size:14px;color:var(--muted)}
+.band{background:var(--blue);color:#fff}.band .in{padding-block:36px 32px}
+h1{font-size:clamp(26px,4.6vw,36px);line-height:1.3;margin:0 0 12px;font-weight:700}
+.en{display:block;direction:ltr;text-align:left;font-weight:400;color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:2px}
+.band .en{color:#fff;font-size:19px;font-weight:700;margin-top:8px}
+.band p{margin:0;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips b{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;font-size:14.5px;font-weight:500}
+.wrap{padding-block:24px 64px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:grid;gap:20px}
+.card h2{font-size:20px;margin:0;font-weight:700;color:var(--blue)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.card li{position:relative;padding-inline-start:26px}
+.card li:before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:10px;height:10px;border-radius:3px;background:var(--blue)}
+.card p{margin:0}
+form{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+label,.q{font-weight:600;font-size:17px;line-height:1.55}
+.hint{color:var(--muted);font-size:14.5px;margin:-4px 0 0}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+textarea{min-height:100px;resize:vertical}
+input[type=file]{font:inherit;font-size:15px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#fff;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;font-weight:500;font-size:16px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fff}
+.opt:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--blue);flex:0 0 auto}
+.field.bad input[type=text],.field.bad input[type=email],.field.bad input[type=tel],.field.bad textarea,.field.bad select{border-color:var(--err)}
+.field.bad .opts{outline:1px solid var(--err);outline-offset:4px;border-radius:10px}
+.msg{display:none;color:var(--err);font-size:14.5px;margin:0}.field.bad .msg{display:block}
+.btn{font:inherit;font-weight:700;font-size:19px;border-radius:10px;padding:15px 34px;width:100%;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#fff}
+.btn:hover{background:var(--deep)}.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--err);text-align:center;font-weight:600;margin:0}
+.thanks{text-align:center;padding:40px 20px}.thanks h2{font-size:26px;color:var(--blue);margin:0 0 10px}.thanks p{color:var(--muted)}
+.more{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.more summary{cursor:pointer;font-weight:700;color:var(--blue);padding:16px 22px;list-style:none;display:flex;justify-content:space-between}.more summary::after{content:"+";font-size:22px;line-height:1}.more[open] summary::after{content:"–"}.more summary::-webkit-details-marker{display:none}.moreb{display:grid;gap:14px;padding:0 14px 14px}.moreb .card{border-radius:12px}
+.hide{display:none}.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;top:0;right:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img alt="Cluster" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABdCAMAAAD5aPjOAAAASFBMVEWWsOQtZMhqkdgmY7jZ4vUCKrZHbc+50ewDLMREaL7///8CRrECO7DM2PMKSMdwltezxusGOMZMeM4PVLfY5fYwZ8hThdEVVcacyZc/AAAAGHRSTlP/////////////AP/////////////////fmSk2AAAJ1UlEQVR42u2b6YKrqBKAAZf0hH2T93/TW4BGULTTneXMmRt+dSeKfNReGHT9Dw/0gfvAfeA+cB+4D9xjQ6H/KpxDWJAnLubZO/XAdBcSqHgiHDKMvB3OOZ7HRmiWhhCeBackppTJd8L1iuDO0nmI4CeUEPkUKLWBWvsUOI58fsIb4VBEAAh7w4sjwC2EieXTJ8BFMhEf9D445IWm+yEY3CJpWICfAAeWS98qOeXhkYK26BxITtyE+QS49TnvgZNHaDDS15Q+U3LvhHOYHaLRUMNNT5AcfSOc8yds1D4djr4Rznl6Nv5uOMxO4R5TywuS04TNJJHi/Q5ucty53tWxFm7B3ntDkGrGSDnhrusmmPB7OLlhg38t3HwLdhGO1HBoHpKQ/jbP5E0e483ncFkqhcUG7oHV7/ZvLDZDdkWU7Yr5l3hV3NcZyU/hLhs0OyclV6fQZNtwQtx86zrfbU2sW7YtbOZmVKBKcstYluhIiu3lKL0z92wzIUOncBOr0EitI8pQX8GxCBeECNamnEXt4WiG47il5OoMTnVbNHhg4IVTP9yWJlwlODa5vdZ2LThqd3BdDcfbboqfwCG7Q0tjUU3Cmg7hGK60ONYMgqoBt2agLTh77Kb89RgOHfrrWTxm9w3zp3Ad+4Yt71kNZ2s126plhENNtlzAteHUob9mJi89HH1zAHc5vPBBuIPYiY7hwkk4Sk/x+/3aFIQbuFKN+RPh3MEq+SFcFZEY2wuIiwYcOoNbfeWZ4LZw9Fu40n4sRHFvV5O71s48Dl4JjlkI4Ahv6Lfhke0Fgo5MjqHfwHWqkVTZKsB0bs4sJj+nW8WVXYdj+lLb6HRznuXiVC04uNWmiuUQzll2j1au6Rc7gWMFnFn/KaLLnDC1TMZs7DKt7uaAGd7AdZe8YWdwvBDy9Xu4qEHmLrib8d/SlVbiXMB1dUqSelSrcjMb4dgmTfgmcVa0vP1+uNtjOtSAo5VnI+4OOF5UCpNf7K/QS15JDr0IDlccwwGcKcIneBSJeH8Kp+j5YKq8xLp74H6hljUca8DFqTaZUqw0vOyP4dBP4Fh3Vz3nGhncz+CKUFDCtRIUtrjBBpx8AVwRnE5b23OE3dscPYBrB3Fm1QEc+Q6uL2zuXrjV8Dc56J1wTcnZRgm8fMWryu9+OF54y3vhzH3p1zEcOoA7qAqSVttTtWS3UX72Gzh0V1HwGzhIUlp2F0V9Du+ZcNNEyLQOY0j/C5sr4gvF38PNKWgzLV/hwtLvoHu+mOGEM295aB0/hysyA3HiUmSdXzfT8h1cPKcyIez1MpzFOftEuMLwxXGrnNRwa0balJyvW3FIToVTpq4Fx+132cdv4JwtD3TMgVMpKiNc+9iukQ/sNas3pd/C24qhKm7DQcBFP4ercglBA6nwuLSyATc13FAB3Ojb8hKuSDyN28cCz58Gt2kIMOGlgif2HEmMac5ItnBV/iFd6uOx2sk4jxFv1EwRruwmWql2yeXyWSoC0UNwl523Xv1+jjBlOMywdVYVG2FsU52jeLOfiOLu2l+KYjfscjNryWaPGQ3B43yAvbS+fgcHzzo84omApAE3nRwvZJPLd0TC+hQ66iwXjTuOUmeG97n1D+DAY+bmeCMqzVF7C8fp8ZFXtkJ79HX8Fre6mf50vgrO/+TwcaZrw4W9zcEHh3RZZxQ7E+u2ejPnJR1/RHLgq3T79DHZnWvAXfERW7YRxM46kLA3e7hjxewekhx83JZcolOls1vgeFvvhnn1hp00ZcEX+wbcMZ18DC6eDrUSXXBccWq5j9C8a1w+dPzsQNOuja1K8ktgvHTtUqLra7X9KVxsxbclF3ebtNIPSbenZfaWv0lL2W6bqvyH2NYZHLGtLUmRXolvU/zTN4hGWpRRuaTy6ewSrXGvaExzWApjyx7YCVUvWsnUZb5N15HNITAnfo6pZcbukKn4utusfXgILmYExHifApPF8VSaL9VLhyeJkFL1QbRTZMI4H3nvO1KOq3giDkOiSzMXhsdBrSZrbAcfk1jExaZZubjbcL+C+8vHB+4D94H7wP274Hr3zQUKnDuPwcE9+CR3FLLUy+Bw2AbkTd8jDPw6fiFIWR96dY37peWAsKkTffMyuKDraXq86eqIL371ACe/zENwQvCFxtc12gvhxOYkTNdv8iQ4DHBcuWfBjW+Hc1kfnRBuDwfi7RuNrL7Mz9b3ulwb7nIsuf6FcITwWBfI/oomITBxKRXGKMEmOAWVRsyJkemwgTQyLnfCtkvHdMSoeHvu7SGDrU/myVOuqrZwEuB6k664wIVyMMpgT/iL4BwVhmEokyRUpkJo6rhlVLABGJwGuBHgiJ5iSRGriRBVjActMPwLi8faM4rZ8E8unoIXqXcUvsRa8taSQ9mAETxBMmypD8zz1zgUFzRwuTH2FYgO4JsNbCdHHj7lC5zUJL75I7kiQQRwMhqrKzexKMSaEt6j2P9BQk8OpAyz+q+JOz4NeIFD/HK5KDVFOF3AsQ4mwnp6QSiIcFiT1I0FKV4Y7WP/U6WCWXCnhwyH4Jp5TUQEh4RQqQwHonw77AhIXs/9Qil1SGrq84sELtwKVHAoFRyNIlVa9C+B66NNwRgBjoNSXhELnPece4ZmOJCJjktHuZAODixHxXJsBCKcD2Ul/OnzFU4584UvsWYkQyLnQXR5UACr4EwrJj0dziQ48JZSp20WApar2Qo35ut4gsuSiIaJWW6TDRJ0YDEdrzUU5wPTyRQj3KV3cZACDsBkhk+x9EVqmeHgbx5DgWR2gsLajx5dWRuOaAyVt/cefCpmrgWH80vgGM0hZnYoaAPHFjjyHjgyrK0NrXdqCYG+J4UDwPndEIDrFzilcK1mx3DD9EK1VBu4aHNDcgbK/MNnOJXg5NeUIxWOHjxe4swIYVBcZzhwKiivevTZ27vJL5LjK5zKgVwmm8ud69c4lAgnVrjYuXVhAIfeJze+wpFokAgCPRUYPKnOl6QTyLyeLxm3JVYRYkCKaUgGQH0zLq/gYmCIURP+BOOVkDR4bZ4fCkQpuWjTYhDeITYE49Pv7ZK3hAWiaBNS62AHSGL6GJ+CwenXAAscSA48v/ajGMZ0rfBC5zBRBPEUwEf4bqQiwn3pGPZ1eEEQxxDReo95PhKN2ylY564KC0aTQuGuv45wEUqOAQJ4J1GES2845Ev8fAKQDnGI0Iym9/7TTz7w7CacH5dfHMSP+Ci0IAj+hHljVvCS9KtRVOZeIl/amnVS6y7ueplT39slru5V3uqHzS+B60y6bJvy/s+3GWSubA/qy7+8h4IGQZSS2wL3P9IgmsBJ6K83CO6PdL+QCXh8x4P/TGvPuffs4qdv+YH7wH3gPnD/73D/A5ceRpisJQACAAAAAElFTkSuQmCC"><span>نوفمبر 2026</span></div></header>
+<section class="band"><div class="in">
+<h1>مسئول علاقات موردين<span class="en">Supplier Partnerships Specialist</span></h1>
+<div class="chips"><b>كلاستر، مصر</b><b>دوام كامل</b><b>خبرة 3 إلى 5 سنوات</b></div>
+</div></section>
+<main class="in wrap">
+<details class="more"><summary>تفاصيل الوظيفة</summary><div class="moreb"><section class="card"><h2>المهام</h2><ul>
+<li>تطوير العلاقة مع شركات التوزيع الحالية، ومتابعة العمليات اليومية، وتحديث مناطق التوزيع، وحل أي مشكلات إن وجدت.</li>
+<li>التعاقد مع موردين وشركات توزيع جدد.</li>
+<li>متابعة التحصيلات.</li></ul></section>
+<section class="card"><h2>المطلوب</h2><ul>
+<li>خبرة من 3 إلى 5 سنوات في الدعاية الطبية أو إدارة حسابات الموردين، ويُفضّل سابقة عمل في شركات ناشئة.</li>
+<li>التفرغ الكامل وعدم الارتباط بأي أعمال أخرى.</li>
+<li>مظهر لائق، وتنظيم، وأمانة.</li>
+<li>الهدوء في التعامل مع المشكلات، والقدرة على الإقناع.</li></ul></section>
+<section class="card"><h2>ليه كلاستر؟</h2><p>بنقدّم تكنولوجيا وخدمات لأول مرة في السوق، لآلاف الصيدليات والموردين. هتشتغل مع فريق بيبني حاجة جديدة، وهتلاقي مسار وظيفي حقيقي في شركة بتكبر.</p></section>
+</div></details>
+<form id="app" novalidate>
+<div class="card"><h2>قدّم دلوقتي<span class="en">Apply now</span></h2><div class="field" data-req="1"><label for="name">اسمك بالكامل *<span class="en">Full name</span></label><input type="text" id="name" name="name"><p class="msg">مطلوب</p></div><div class="field" data-req="1"><label for="phone">رقم الموبايل (اللي عليه واتساب) *<span class="en">Mobile number with WhatsApp</span></label><p class="hint">مثال: 01012345678</p><input type="tel" id="phone" name="phone"><p class="msg">اكتب رقم موبايل صحيح</p></div><div class="field" data-req="1"><label for="email">الإيميل *<span class="en">Email</span></label><input type="email" id="email" name="email"><p class="msg">اكتب إيميل صحيح</p></div><div class="field" data-req="1"><label for="gov">ساكن في أنهي محافظة؟ *<span class="en">Which governorate do you live in?</span></label><select id="gov" name="gov"><option value="">اختار</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="الغربية">الغربية</option><option value="المنوفية">المنوفية</option><option value="البحيرة">البحيرة</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select><p class="msg">اختار محافظة</p></div></div>
+<div class="card"><div class="field" data-req="1" data-radio="years"><span class="q">عندك خبرة قد إيه؟ *<span class="en">Years of relevant experience</span></span><div class="opts"><label class="opt"><input type="radio" name="years" value="أقل من 3 سنين"> أقل من 3 سنين</label><label class="opt"><input type="radio" name="years" value="من 3 لـ 5 سنين"> من 3 لـ 5 سنين</label><label class="opt"><input type="radio" name="years" value="أكتر من 5 سنين"> أكتر من 5 سنين</label></div><p class="msg">اختار واحدة</p></div><div class="field" data-req="1" data-check="areas"><span class="q">خبرتك في إيه من دول؟ *<span class="en">Select all that apply</span></span><div class="opts"><label class="opt"><input type="checkbox" name="areas" value="الدعاية الطبية"> الدعاية الطبية</label><label class="opt"><input type="checkbox" name="areas" value="إدارة حسابات موردين أو شركات توزيع"> إدارة حسابات موردين أو شركات توزيع</label><label class="opt"><input type="checkbox" name="areas" value="التعاقد مع موردين أو موزعين جدد"> التعاقد مع موردين أو موزعين جدد</label><label class="opt"><input type="checkbox" name="areas" value="متابعة التحصيلات"> متابعة التحصيلات</label><label class="opt"><input type="checkbox" name="areas" value="مبيعات بشكل عام"> مبيعات بشكل عام</label></div><p class="msg">اختار واحدة على الأقل</p></div><div class="field" data-req="1" data-radio="startup"><span class="q">اشتغلت قبل كده في شركة ناشئة؟ *<span class="en">Have you worked at a startup before?</span></span><div class="opts"><label class="opt"><input type="radio" name="startup" value="أيوه"> أيوه</label><label class="opt"><input type="radio" name="startup" value="لا"> لا</label></div><p class="msg">اختار واحدة</p></div></div>
+<div class="card"><div class="field" data-req="1" data-radio="fulltime"><span class="q">تقدر تشتغل بدوام كامل ومن غير أي شغل تاني؟ *<span class="en">Can you work full time with no other job or business?</span></span><div class="opts"><label class="opt"><input type="radio" name="fulltime" value="أيوه"> أيوه</label><label class="opt"><input type="radio" name="fulltime" value="لا"> لا</label></div><p class="msg">اختار واحدة</p></div><div class="field" data-req="1" data-radio="start"><span class="q">تقدر تبدأ إمتى؟ *<span class="en">When can you start?</span></span><div class="opts"><label class="opt"><input type="radio" name="start" value="فوراً"> فوراً</label><label class="opt"><input type="radio" name="start" value="خلال أسبوعين"> خلال أسبوعين</label><label class="opt"><input type="radio" name="start" value="خلال شهر"> خلال شهر</label><label class="opt"><input type="radio" name="start" value="أكتر من شهر"> أكتر من شهر</label></div><p class="msg">اختار واحدة</p></div></div>
+<div class="card"><div class="field" data-req="1"><label for="late">احكيلنا موقف عميل أو مورد اتأخر في السداد أو في الالتزام، وعملت إيه؟ *<span class="en">A late payment or broken commitment, and how you handled it</span></label><textarea id="late" name="late"></textarea><p class="msg">مطلوب</p></div></div>
+<div class="card"><div class="field" data-req="1" data-cv="1"><span class="q">السيرة الذاتية *<span class="en">CV: upload a file or share a Drive link</span></span><input type="file" id="cv" accept=".pdf,.doc,.docx"><p class="hint" style="text-align:center;margin:2px 0">أو</p><input type="text" id="cvlink" name="cvlink" placeholder="https://drive.google.com/..." dir="ltr"><p class="hint">لو لينك: اتأكد إن أي حد معاه اللينك يقدر يشوفه.</p><p class="msg" id="cvmsg">ارفع ملف أو حط لينك</p></div><div class="field" data-req="0"><label for="linkedin">لينك حسابك على لينكدإن<span class="en">LinkedIn profile link</span></label><input type="text" id="linkedin" name="linkedin"><p class="msg">مطلوب</p></div><div class="field" data-req="0"><label for="salary">المرتب المتوقع<span class="en">Expected salary</span></label><input type="text" id="salary" name="salary"><p class="msg">مطلوب</p></div></div>
+<input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="err" class="err hide">حصلت مشكلة في الإرسال. جرّب تاني بعد شوية.</p>
+<button class="btn" id="send" type="submit">ابعت التقديم<span class="en" style="color:#fff;text-align:center;font-size:15px;opacity:.9">Submit</span></button>
+</form>
+<div id="thanks" class="card thanks hide"><h2>وصلنا تقديمك، شكراً ليك<span class="en" style="text-align:center">Thank you, your application has been received</span></h2><p>هنراجع بياناتك ونتواصل مع المرشحين المناسبين.</p></div>
+</main>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwFvsKSN62ZKWdlmyC6k5nVmspFEh43PzulprI1fhR65Fbn-9itbW4C7xtstUqePnrD/exec";
+const form=document.getElementById('app');
+function ok(f){
+  if(f.dataset.req!=='1')return true;
+  if(f.dataset.radio)return !!form.querySelector('input[name="'+f.dataset.radio+'"]:checked');
+  if(f.dataset.cv)return !!(document.getElementById('cv').files[0]||document.getElementById('cvlink').value.trim());
+  if(f.dataset.check)return !!form.querySelector('input[name="'+f.dataset.check+'"]:checked');
+  const el=f.querySelector('input,textarea,select');const v=el.value.trim();
+  if(!v)return false;
+  if(el.type==='email')return /^\S+@\S+\.\S+$/.test(v);
+  if(el.type==='tel')return v.replace(/\D/g,'').length>=10;
+  return true;
+}
+function fileData(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  let first=null;
+  form.querySelectorAll('.field').forEach(f=>{const good=ok(f);f.classList.toggle('bad',!good);if(!good&&!first)first=f});
+  const cv=document.getElementById('cv').files[0];
+  const cvBad=cv&&cv.size>4*1024*1024;
+  if(cvBad){const f=document.getElementById('cv').closest('.field');f.classList.add('bad');document.getElementById('cvmsg').textContent='الملف أكبر من 4 ميجا، ارفع ملف أصغر أو حط لينك';if(!first)first=f}
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(form.hp.value)return;
+  const btn=document.getElementById('send'),err=document.getElementById('err');
+  btn.disabled=true;err.classList.add('hide');
+  const d={};
+  new FormData(form).forEach((v,k)=>{if(k==='cv'||k==='hp'||k==='areas')return;d[k]=v});
+  d.areas=[...form.querySelectorAll('input[name="areas"]:checked')].map(x=>x.value).join('، ');
+  try{
+    if(cv){d.cvName=cv.name;d.cvType=cv.type;d.cvData=await fileData(cv)}
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    form.classList.add('hide');document.getElementById('thanks').classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});
+  }catch(x){err.classList.remove('hide');btn.disabled=false}
+});
+</script>
+</body>
+</html>
