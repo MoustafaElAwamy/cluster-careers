@@ -84,6 +84,16 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 .ty h2 span,.ty p span{display:block}
 .ty .ar{direction:rtl}.ty .x{direction:ltr;font-size:4cqw;font-weight:600;color:#0E4DA4}
 .ty p{margin:0;font-size:3.2cqw;color:#33466B;line-height:1.6;display:block}.ty p .x{font-size:3.2cqw;font-weight:500;color:#33466B}
+.opts.g{grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:600px){.opts.g{grid-template-columns:repeat(2,1fr)}}
+.opts.g .opt{padding:9px 8px;justify-content:center;text-align:center;font-size:15px}
+.opts.g .opt input{display:none}
+.opts.g .opt .bi{flex-direction:column!important;align-items:center!important;gap:0}
+.opts.g .opt .ar,.opts.g .opt .x{text-align:center;flex:none}
+.opts.g .opt .x{font-size:12.5px}
+.rvm{display:grid;gap:20px}
+.rvx{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.rvx.on{animation:none}
 </style>
 </head>
 <body>
@@ -126,7 +136,7 @@ var STEPS=[
 {id:'phone',t:'tel',q:['رقم الهاتف المحمول (واتساب)','Mobile number (WhatsApp)'],hint:['مثال: 01012345678','Example: 01012345678'],auto:'tel'},
 {id:'email',t:'email',q:['البريد الإلكتروني','Email address'],auto:'email'},
 {id:'linkedin',t:'text',opt:1,q:['رابط حسابك على لينكدإن','LinkedIn profile link'],hint:['اختياري.','Optional.'],auto:'url',ltr:1},
-{id:'gov',t:'select',q:['محافظة الإقامة','Governorate of residence']},
+{id:'gov',t:'radio',grid:1,q:['محافظة الإقامة','Governorate of residence'],opts:GOV.map(function(g){return [g[0],g[0],g[1]]})},
 {id:'years',t:'radio',q:['سنوات الخبرة في المبيعات أو المجالات المرتبطة بها','Years of experience in sales or related fields'],opts:O([['لا توجد خبرة سابقة','No prior experience'],['أقل من سنة','Less than 1 year'],['من سنة إلى 3 سنوات','1 to 3 years'],['من 3 إلى 5 سنوات','3 to 5 years'],['أكثر من 5 سنوات','More than 5 years']])},
 {id:'areas',t:'check',other:1,q:['مجالات خبرتك','Your areas of experience'],hint:['يمكنك اختيار أكثر من إجابة.','Select all that apply.'],opts:O([['مبيعات ميدانية','Field sales'],['زيارة الصيدليات أو المستشفيات أو الشركات','Visiting pharmacies, hospitals or companies'],['الدعاية الطبية','Medical representation'],['إدارة حسابات الموردين أو شركات التوزيع','Supplier or distributor account management'],['التعاقد مع موردين أو موزعين جدد','Signing new suppliers or distributors'],['متابعة التحصيلات','Collections follow-up'],['خدمة العملاء','Customer service'],['لا توجد خبرة سابقة','No prior experience'],['أخرى','Other']])},
 {id:'job',t:'text',q:['الوظيفة الحالية أو الأخيرة','Current or most recent position'],hint:['المسمى الوظيفي واسم الجهة.','Job title and employer.'],auto:'organization-title'},
@@ -139,14 +149,14 @@ var STEPS=[
 {id:'salary',t:'text',opt:1,when:function(a){return a.role!=='intern'},q:['المرتب الأساسي المتوقع شهريًا','Expected monthly base salary'],hint:['اختياري.','Optional.']},
 {id:'cv',t:'cv',opt:1,q:['السيرة الذاتية','Curriculum vitae (CV)'],hint:['اختياري. ارفع ملفًا أو أضف رابطًا يمكن لأي شخص لديه الرابط فتحه.','Optional. Upload a file or add a link that anyone with the link can open.']},
 {id:'start',t:'radio',q:['متى يمكنك البدء؟','When can you start?'],opts:O([['فورًا','Immediately'],['خلال أسبوعين','Within two weeks'],['خلال شهر','Within one month'],['أكثر من شهر','More than one month']])},
-{id:'review',t:'review',q:['مراجعة وإرسال الطلب','Review and submit'],hint:['يرجى مراجعة بياناتك ثم الضغط على إرسال.','Please review your details, then press submit.']}
+{id:'review',t:'review',q:['مراجعة وإرسال الطلب','Review and submit'],hint:['راجع إجاباتك أدناه وعدّل ما تشاء، ثم اضغط إرسال.','Review your answers below, edit anything you like, then press submit.']}
 ];
 var form=document.getElementById('app'),box=document.getElementById('steps');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 STEPS.forEach(function(s){
 var d=document.createElement('div');d.className='step';d.dataset.id=s.id;
 var h='<div class="q2 bi">'+bi(s.q[0],s.q[1])+'</div>'+(s.hint?'<p class="hint bi">'+bi(s.hint[0],s.hint[1])+'</p>':'');
-if(s.t==='radio'||s.t==='check'){h+='<div class="opts">'+s.opts.map(function(o){return '<label class="opt"><input type="'+(s.t==='radio'?'radio':'checkbox')+'" name="'+s.id+'" value="'+esc(o[0])+'"><span class="bi">'+bi(o[1],o[2])+'</span></label>'}).join('')+'</div>'+(s.other?'<input type="text" class="oth" id="f_other" maxlength="120" placeholder="اذكر مجال الخبرة الأخرى - Specify your other experience">':'')}
+if(s.t==='radio'||s.t==='check'){h+='<div class="opts'+(s.grid?' g':'')+'">'+s.opts.map(function(o){return '<label class="opt"><input type="'+(s.t==='radio'?'radio':'checkbox')+'" name="'+s.id+'" value="'+esc(o[0])+'"><span class="bi">'+bi(o[1],o[2])+'</span></label>'}).join('')+'</div>'+(s.other?'<input type="text" class="oth" id="f_other" maxlength="120" placeholder="اذكر مجال الخبرة الأخرى - Specify your other experience">':'')}
 else if(s.t==='select'){h+='<select name="gov" id="gov" autocomplete="address-level1"><option value="">اختر المحافظة - Select governorate</option>'+GOV.map(function(g){return '<option value="'+g[0]+'">'+g[0]+' - '+g[1]+'</option>'}).join('')+'</select>'}
 else if(s.t==='area'){h+='<textarea name="'+s.id+'" id="f_'+s.id+'"></textarea>'}
 else if(s.t==='cv'){h+='<input type="file" id="cv" accept=".pdf,.doc,.docx"><p class="hint" style="text-align:center;margin:2px 0">أو - or</p><input type="text" id="cvlink" name="cvlink" placeholder="https://drive.google.com/..." dir="ltr">'}
@@ -196,8 +206,9 @@ var v=vis(),p=v.indexOf(i),s=STEPS[i];
 document.getElementById('pos').textContent='السؤال '+(p+1)+' من '+v.length+'  |  Question '+(p+1)+' of '+v.length;
 document.getElementById('bar').style.width=((p+1)/v.length*100)+'%';
 backBtn.classList.toggle('hide',p===0);
-if(s.t==='review')review();
-nextBtn.classList.toggle('hide',(s.t==='radio'||s.t==='select'));
+box.classList.remove('rvm');els.forEach(function(e){e.classList.remove('rvx');e.style.order=''});
+if(s.t==='review'){review();box.classList.add('rvm');v.forEach(function(k){if(STEPS[k].id==='role'||STEPS[k].t==='review')return;els[k].classList.add('on','rvx')});els[i].style.order='-1';document.getElementById('pos').textContent='مراجعة الإجابات  |  Review your answers';}
+nextBtn.classList.toggle('hide',false);
 label();
 var f=els[i].querySelector('input[type=text],input[type=tel],input[type=email],textarea');if(f&&!('ontouchstart' in window))f.focus();
 var w=document.getElementById('wiz');window.scrollTo({top:Math.max(0,w.getBoundingClientRect().top+window.pageYOffset-10),behavior:'smooth'});
@@ -206,17 +217,21 @@ function go(){
 if(!val(cur))return;
 if(STEPS[cur].id==='role')applyRole();
 var v=vis(),p=v.indexOf(cur);
-if(STEPS[cur].t==='review'){submit();return}
+if(STEPS[cur].t==='review'){var bad=-1;vis().forEach(function(k){if(STEPS[k].id==='role'||STEPS[k].t==='review')return;if(!val(k)&&bad<0)bad=k});if(bad>=0){els[bad].scrollIntoView({behavior:'smooth',block:'center'});return}submit();return}
 show(v[p+1]);
 }
 nextBtn.addEventListener('click',go);
 backBtn.addEventListener('click',function(){var v=vis(),p=v.indexOf(cur);if(p>0)show(v[p-1])});
 box.addEventListener('change',function(e){var s=STEPS[cur];
-if(s.t==='radio'&&e.target.type==='radio'){setTimeout(go,230)}
+if(s.t==='radio'&&e.target.type==='radio'){sched()}
 else if(s.t==='select'&&e.target.tagName==='SELECT'){if(e.target.value)setTimeout(go,150)}
 label()});
 box.addEventListener('input',label);
-box.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t.tagName==='INPUT'&&t.type!=='file'&&t.type!=='radio'&&t.type!=='checkbox'){e.preventDefault();go()}});
+var pend=-1;function sched(){var c=cur;if(pend===c)return;pend=c;setTimeout(function(){pend=-1;if(cur===c)go()},230)}
+box.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.opt');if(!o||STEPS[cur].t!=='radio')return;var r=o.querySelector('input[type=radio]');if(r&&r.checked)sched()});
+function clr(e){var st=e.target.closest&&e.target.closest('.step');if(st&&STEPS[cur].t==='review')st.classList.remove('bad')}
+box.addEventListener('input',clr);box.addEventListener('change',clr);
+box.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&STEPS[cur].t!=='review'&&t.tagName==='INPUT'&&t.type!=='file'&&t.type!=='radio'&&t.type!=='checkbox'){e.preventDefault();go()}});
 form.addEventListener('submit',function(e){e.preventDefault()});
 form.addEventListener('change',function(e){var t=e.target;if(t.name==='areas'&&t.value==='أخرى'){var o=document.getElementById('f_other');o.classList.toggle('on',t.checked);if(t.checked)o.focus()}});
 function fileData(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(file)})}
@@ -233,11 +248,12 @@ try{
 var cv=document.getElementById('cv').files[0];
 if(cv){d.cvName=cv.name;d.cvType=cv.type;d.cvData=await fileData(cv)}
 await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-document.getElementById('wiz').classList.add('hide');document.getElementById('thanks').classList.remove('hide');document.querySelector('.band').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('wiz').classList.add('hide');document.getElementById('thanks').classList.remove('hide');document.querySelector('.band').classList.add('hide');document.getElementById('det').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});
 }catch(x){err.classList.remove('hide');nextBtn.disabled=false}
 }
 function fixBi(){document.querySelectorAll('.bi').forEach(function(b){var a=b.querySelector('.ar'),x=b.querySelector('.x');if(!a||!x||b.closest('h1'))return;b.classList.toggle('st',a.textContent.length>34||x.textContent.length>40)})}
 new MutationObserver(fixBi).observe(document.body,{childList:true,subtree:true});
+review=function(){var a=ans(),r=ROLES[a.role];document.getElementById('rv').innerHTML='<div><b>الوظيفة<small>Role</small></b><span>'+r.ar+'<br>'+r.en+'</span></div>'};
 show(0);fixBi();
 </script>
 </body></html>
