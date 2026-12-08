@@ -74,6 +74,16 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 .nav .btn .ar,.nav .btn .x{flex:0 0 auto;white-space:nowrap}
 .rv b small{display:block;font-weight:500;color:var(--muted);font-size:13px;direction:ltr;text-align:right}
 .rv span{direction:ltr}
+.bi.st{flex-direction:column;align-items:stretch;gap:3px}
+.oth{display:none;margin-top:8px}.oth.on{display:block}
+.thanks2{width:min(640px,100%);margin:18px auto}
+.ty{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(14,77,164,.18);container-type:inline-size;background:#fff}
+.ty img{display:block;width:100%;height:auto}
+.ty .tt{position:absolute;left:0;right:0;top:61%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7%;gap:1.6cqw}
+.ty h2{margin:0;font-size:5.4cqw;line-height:1.4;color:#0B3A82;display:block}
+.ty h2 span,.ty p span{display:block}
+.ty .ar{direction:rtl}.ty .x{direction:ltr;font-size:4cqw;font-weight:600;color:#0E4DA4}
+.ty p{margin:0;font-size:3.2cqw;color:#33466B;line-height:1.6;display:block}.ty p .x{font-size:3.2cqw;font-weight:500;color:#33466B}
 </style>
 </head>
 <body>
@@ -91,7 +101,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 <p id="err" class="err hide">حدثت مشكلة أثناء الإرسال. يرجى المحاولة مرة أخرى بعد قليل. | There was a problem sending your application. Please try again shortly.</p>
 <div class="nav"><button type="button" class="btn sec hide" id="back"><span class="ar">السابق</span><span class="x">Back</span></button><button type="button" class="btn" id="next"><span class="ar">التالي</span><span class="x">Next</span></button></div>
 </form></div>
-<div id="thanks" class="card thanks hide"><h2 class="bi"><span class="ar">تم استلام طلبك، شكرًا لك</span><span class="x">Your application has been received. Thank you.</span></h2><p class="bi"><span class="ar">سنراجع بياناتك ونتواصل مع المرشحين المناسبين.</span><span class="x">We will review your details and contact suitable candidates.</span></p></div>
+<div id="thanks" class="thanks2 hide"><div class="ty"><img src="image.png" alt="Thank you"><div class="tt"><h2><span class="ar">شكرًا لك، تم استلام طلبك</span><span class="x">Thank you, we received your application</span></h2><p><span class="ar">سنراجع طلبك ونعاود التواصل معك قريبًا.</span><span class="x">We will review it and get back to you soon.</span></p></div></div></div>
 </main>
 <script>
 var ENDPOINT="https://script.google.com/macros/s/AKfycbwFvsKSN62ZKWdlmyC6k5nVmspFEh43PzulprI1fhR65Fbn-9itbW4C7xtstUqePnrD/exec";
@@ -118,7 +128,7 @@ var STEPS=[
 {id:'linkedin',t:'text',opt:1,q:['رابط حسابك على لينكدإن','LinkedIn profile link'],hint:['اختياري.','Optional.'],auto:'url',ltr:1},
 {id:'gov',t:'select',q:['محافظة الإقامة','Governorate of residence']},
 {id:'years',t:'radio',q:['سنوات الخبرة في المبيعات أو المجالات المرتبطة بها','Years of experience in sales or related fields'],opts:O([['لا توجد خبرة سابقة','No prior experience'],['أقل من سنة','Less than 1 year'],['من سنة إلى 3 سنوات','1 to 3 years'],['من 3 إلى 5 سنوات','3 to 5 years'],['أكثر من 5 سنوات','More than 5 years']])},
-{id:'areas',t:'check',q:['مجالات خبرتك','Your areas of experience'],hint:['يمكنك اختيار أكثر من إجابة.','Select all that apply.'],opts:O([['مبيعات ميدانية','Field sales'],['زيارة الصيدليات أو المستشفيات أو الشركات','Visiting pharmacies, hospitals or companies'],['الدعاية الطبية','Medical representation'],['إدارة حسابات الموردين أو شركات التوزيع','Supplier or distributor account management'],['التعاقد مع موردين أو موزعين جدد','Signing new suppliers or distributors'],['متابعة التحصيلات','Collections follow-up'],['خدمة العملاء','Customer service'],['لا توجد خبرة سابقة','No prior experience']])},
+{id:'areas',t:'check',other:1,q:['مجالات خبرتك','Your areas of experience'],hint:['يمكنك اختيار أكثر من إجابة.','Select all that apply.'],opts:O([['مبيعات ميدانية','Field sales'],['زيارة الصيدليات أو المستشفيات أو الشركات','Visiting pharmacies, hospitals or companies'],['الدعاية الطبية','Medical representation'],['إدارة حسابات الموردين أو شركات التوزيع','Supplier or distributor account management'],['التعاقد مع موردين أو موزعين جدد','Signing new suppliers or distributors'],['متابعة التحصيلات','Collections follow-up'],['خدمة العملاء','Customer service'],['لا توجد خبرة سابقة','No prior experience'],['أخرى','Other']])},
 {id:'job',t:'text',q:['الوظيفة الحالية أو الأخيرة','Current or most recent position'],hint:['المسمى الوظيفي واسم الجهة.','Job title and employer.'],auto:'organization-title'},
 {id:'why',t:'area',q:['ما الذي يدفعك للتقدم لهذه الوظيفة؟','What motivates you to apply for this role?'],hint:['اكتب بإيجاز وبصراحة.','Please answer briefly and candidly.']},
 {id:'ready',t:'radio',when:function(a){return a.role==='outdoor'},q:['تتطلب الوظيفة زيارات ميدانية يومية للصيدليات ومخازن الأدوية في نطاق إقامتك. هل أنت مستعد لذلك؟','The role involves daily field visits to pharmacies and drug warehouses in your area. Are you ready for this?'],opts:O([['نعم، مستعد تمامًا','Yes, fully ready'],['نعم، وأود معرفة مزيد من التفاصيل','Yes, and I would like more details'],['لست متأكدًا بعد','Not sure yet']])},
@@ -136,7 +146,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').re
 STEPS.forEach(function(s){
 var d=document.createElement('div');d.className='step';d.dataset.id=s.id;
 var h='<div class="q2 bi">'+bi(s.q[0],s.q[1])+'</div>'+(s.hint?'<p class="hint bi">'+bi(s.hint[0],s.hint[1])+'</p>':'');
-if(s.t==='radio'||s.t==='check'){h+='<div class="opts">'+s.opts.map(function(o){return '<label class="opt"><input type="'+(s.t==='radio'?'radio':'checkbox')+'" name="'+s.id+'" value="'+esc(o[0])+'"><span class="bi">'+bi(o[1],o[2])+'</span></label>'}).join('')+'</div>'}
+if(s.t==='radio'||s.t==='check'){h+='<div class="opts">'+s.opts.map(function(o){return '<label class="opt"><input type="'+(s.t==='radio'?'radio':'checkbox')+'" name="'+s.id+'" value="'+esc(o[0])+'"><span class="bi">'+bi(o[1],o[2])+'</span></label>'}).join('')+'</div>'+(s.other?'<input type="text" class="oth" id="f_other" maxlength="120" placeholder="اذكر مجال الخبرة الأخرى - Specify your other experience">':'')}
 else if(s.t==='select'){h+='<select name="gov" id="gov" autocomplete="address-level1"><option value="">اختر المحافظة - Select governorate</option>'+GOV.map(function(g){return '<option value="'+g[0]+'">'+g[0]+' - '+g[1]+'</option>'}).join('')+'</select>'}
 else if(s.t==='area'){h+='<textarea name="'+s.id+'" id="f_'+s.id+'"></textarea>'}
 else if(s.t==='cv'){h+='<input type="file" id="cv" accept=".pdf,.doc,.docx"><p class="hint" style="text-align:center;margin:2px 0">أو - or</p><input type="text" id="cvlink" name="cvlink" placeholder="https://drive.google.com/..." dir="ltr">'}
@@ -162,7 +172,7 @@ var M={req:['هذا الحقل مطلوب.','This field is required.'],pick:['ي
 function val(i){
 var s=STEPS[i],el=els[i],ok=true,m=null;
 if(s.t==='radio'){ok=!!form.querySelector('input[name="'+s.id+'"]:checked');m=M.pick}
-else if(s.t==='check'){ok=!!form.querySelector('input[name="'+s.id+'"]:checked');m=M.pick1}
+else if(s.t==='check'){ok=!!form.querySelector('input[name="'+s.id+'"]:checked');m=M.pick1;if(ok&&s.other){var ot=form.querySelector('input[name="areas"][value="أخرى"]');if(ot&&ot.checked&&!document.getElementById('f_other').value.trim()){ok=false;m=M.req}}}
 else if(s.t==='cv'){var f=document.getElementById('cv').files[0];if(f&&f.size>4*1024*1024){ok=false;m=M.big}}
 else if(s.t==='review'){ok=true}
 else{var v=el.querySelector('input,textarea,select').value.trim();
@@ -208,13 +218,14 @@ label()});
 box.addEventListener('input',label);
 box.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t.tagName==='INPUT'&&t.type!=='file'&&t.type!=='radio'&&t.type!=='checkbox'){e.preventDefault();go()}});
 form.addEventListener('submit',function(e){e.preventDefault()});
+form.addEventListener('change',function(e){var t=e.target;if(t.name==='areas'&&t.value==='أخرى'){var o=document.getElementById('f_other');o.classList.toggle('on',t.checked);if(t.checked)o.focus()}});
 function fileData(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(file)})}
 async function submit(){
 if(form.hp.value)return;
 var err=document.getElementById('err');err.classList.add('hide');nextBtn.disabled=true;
 var a=ans(),d={role:ROLES[a.role].sheet};
 vis().forEach(function(i){var s=STEPS[i];if(s.id==='role'||s.t==='review')return;
-if(s.t==='check')d[s.id]=[].slice.call(form.querySelectorAll('input[name="'+s.id+'"]:checked')).map(function(x){return x.value}).join('، ');
+if(s.t==='check')d[s.id]=[].slice.call(form.querySelectorAll('input[name="'+s.id+'"]:checked')).map(function(x){return x.value==='أخرى'&&s.other?'أخرى: '+document.getElementById('f_other').value.trim():x.value}).join('، ');
 else if(s.t==='radio'){var c=form.querySelector('input[name="'+s.id+'"]:checked');d[s.id]=c?c.value:''}
 else if(s.t==='cv'){d.cvlink=document.getElementById('cvlink').value.trim()}
 else d[s.id]=els[i].querySelector('input,textarea,select').value.trim()});
@@ -222,9 +233,11 @@ try{
 var cv=document.getElementById('cv').files[0];
 if(cv){d.cvName=cv.name;d.cvType=cv.type;d.cvData=await fileData(cv)}
 await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-document.getElementById('wiz').classList.add('hide');document.getElementById('thanks').classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('wiz').classList.add('hide');document.getElementById('thanks').classList.remove('hide');document.querySelector('.band').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});
 }catch(x){err.classList.remove('hide');nextBtn.disabled=false}
 }
-show(0);
+function fixBi(){document.querySelectorAll('.bi').forEach(function(b){var a=b.querySelector('.ar'),x=b.querySelector('.x');if(!a||!x||b.closest('h1'))return;b.classList.toggle('st',a.textContent.length>34||x.textContent.length>40)})}
+new MutationObserver(fixBi).observe(document.body,{childList:true,subtree:true});
+show(0);fixBi();
 </script>
 </body></html>
