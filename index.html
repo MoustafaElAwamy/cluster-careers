@@ -95,6 +95,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 .rvx{padding-bottom:18px;border-bottom:1px solid var(--line)}
 .rvx.on{animation:none}
 .band .chips b{white-space:nowrap;font-size:13.5px;padding:5px 12px}.band .chips b .x{flex:0 0 auto}
+.film{display:grid;gap:12px}.filmcap{margin:0;min-height:3.4em;text-align:center;font-weight:700;font-size:18px;line-height:1.6;display:flex;align-items:center;justify-content:center}.filmcap b{color:var(--blue)}
 .nat{margin:0;padding:16px 18px;list-style:none;display:grid;gap:12px;background:var(--soft);border-radius:12px}.nat li{position:relative;padding-inline-start:22px;font-weight:500}.nat li:before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:9px;height:9px;border-radius:3px;background:var(--blue)}
 .nofit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px 24px;text-align:center;display:grid;gap:10px}.nofit h2{margin:0;color:var(--blue);font-size:23px}.nofit p{margin:0;color:var(--muted)}.nofit .x{display:block;direction:ltr}
 </style>
@@ -107,6 +108,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 <div class="chips" id="chips"><b><span>كلاستر، مصر</span><span class="x">Cluster, Egypt</span></b><b><span>عمل ميداني يومي</span><span class="x">Daily field work</span></b></div>
 </div></section>
 <main class="in wrap">
+<section class="film" id="filmbox"><div id="film"></div><p class="filmcap" id="filmcap"></p><button type="button" class="btn" id="apply"><span class="ar">قدّم الآن</span> <span class="x" style="display:inline;color:#fff;font-size:17px;font-weight:700">Apply now</span></button></section>
 <details class="det hide" id="det"><summary><span>تفاصيل الوظيفة</span><span class="x">Role details</span></summary><div class="detb" id="detb"></div></details>
 <div class="wizard" id="wiz"><div class="meta"><span id="pos"></span></div><div class="prog"><i id="bar"></i></div>
 <form id="app" novalidate><div id="steps"></div>
@@ -117,11 +119,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 <div id="nofit" class="nofit hide"><h2><span class="ar">شكرًا لاهتمامك</span><span class="x">Thank you for your interest</span></h2><p><span class="ar">الوظائف المتاحة حاليًا ميدانية بالكامل. سنسعد بتقديمك مرة أخرى عند توفر وظائف أخرى تناسبك.</span><span class="x">Our current openings are fully field based. We would be glad to hear from you again when other roles open.</span></p></div>
 <div id="thanks" class="thanks2 hide"><div class="ty"><img src="image.png" alt="Thank you"><div class="tt"><h2><span class="ar">شكرًا لك، تم استلام طلبك</span><span class="x">Thank you, we received your application</span></h2><p><span class="ar">سنراجع طلبك ونعاود التواصل معك قريبًا.</span><span class="x">We will review it and get back to you soon.</span></p></div></div></div>
 </main>
+<script src="role-film.js"></script>
 <script>
 var ENDPOINT="https://script.google.com/macros/s/AKfycbwFvsKSN62ZKWdlmyC6k5nVmspFEh43PzulprI1fhR65Fbn-9itbW4C7xtstUqePnrD/exec";
 function bi(a,b){return '<span class="ar">'+a+'</span><span class="x">'+b+'</span>'}
 var ROLES={
-outdoor:{sheet:'Outdoor Sales',ar:'مبيعات تقنية ميدانية',en:'Technical Sales "Outdoor"',chips:[['كلاستر، مصر','Cluster, Egypt'],['عمل ميداني يومي','Daily field work'],['دوام كامل','Full time'],['مرتب أساسي وعمولة مفتوحة','Base salary + uncapped commission']],
+outdoor:{sheet:'Outdoor Sales',ar:'مطور أعمال ميداني',en:'Technical Sales "Outdoor"',chips:[['كلاستر، مصر','Cluster, Egypt'],['عمل ميداني يومي','Daily field work'],['دوام كامل','Full time'],['مرتب أساسي وعمولة مفتوحة','Base salary + uncapped commission']],
 tasks:[['زيارات ميدانية يومية للصيدليات ومخازن الأدوية وتعريفهم بخدمات كلاستر.','Daily field visits to pharmacies and drug warehouses to introduce Cluster services.'],['مساعدة العملاء على الانضمام والتشغيل وتدريبهم على الاستخدام.','Help customers onboard and train them to use the platform.'],['بناء علاقات طويلة مع أصحاب القرار وإقفال الاتفاقات.','Build long-term relationships with decision-makers and close agreements.']],
 req:[['الالتزام بالعمل الميداني اليومي والميل للتعامل مع الناس.','Commitment to daily field work and enjoying working with people.'],['خبرة المبيعات الميدانية مفيدة وليست شرطًا لمن لديه القدرة على الإقناع والرغبة في التعلم.','Field sales experience is a plus, not a requirement for candidates who can persuade and want to learn.'],['الطموح والرغبة في التطور والترقي.','Ambition and a drive to grow and advance.']],
 why:['مرتب أساسي عادل مع عمولة مفتوحة دون حد أقصى وإجمالي دخل أعلى من السوق، وتدريب قوي وفريق داعم، ومسار ترقٍّ سريع للمتميزين.','A fair base salary with uncapped commission and total earnings above market, strong training, a supportive team and fast promotion for high performers.']},
@@ -215,11 +218,11 @@ if(s.t==='review'){review();box.classList.add('rvm');v.forEach(function(k){if(ST
 nextBtn.classList.toggle('hide',false);
 label();
 var f=els[i].querySelector('input[type=text],input[type=tel],input[type=email],textarea');if(f&&!('ontouchstart' in window))f.focus();
-var w=document.getElementById('wiz');window.scrollTo({top:Math.max(0,w.getBoundingClientRect().top+window.pageYOffset-10),behavior:'smooth'});
+var w=document.getElementById('wiz');if(window.__s)window.scrollTo({top:Math.max(0,w.getBoundingClientRect().top+window.pageYOffset-10),behavior:'smooth'});
 }
 function go(){
 if(!val(cur))return;
-if(STEPS[cur].id==='ready'){var rc=form.querySelector('input[name="ready"]:checked');if(rc&&rc.value==='no'){document.getElementById('wiz').classList.add('hide');document.querySelector('.band').classList.add('hide');document.getElementById('nofit').classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});return}}
+if(STEPS[cur].id==='ready'){var rc=form.querySelector('input[name="ready"]:checked');if(rc&&rc.value==='no'){document.getElementById('wiz').classList.add('hide');document.querySelector('.band').classList.add('hide');document.getElementById('filmbox').classList.add('hide');document.getElementById('nofit').classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});return}}
 if(STEPS[cur].id==='role')applyRole();
 var v=vis(),p=v.indexOf(cur);
 if(STEPS[cur].t==='review'){var bad=-1;vis().forEach(function(k){if(STEPS[k].id==='role'||STEPS[k].id==='ready'||STEPS[k].t==='review')return;if(!val(k)&&bad<0)bad=k});if(bad>=0){els[bad].scrollIntoView({behavior:'smooth',block:'center'});return}submit();return}
@@ -254,12 +257,15 @@ try{
 var cv=document.getElementById('cv').files[0];
 if(cv){d.cvName=cv.name;d.cvType=cv.type;d.cvData=await fileData(cv)}
 await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-document.getElementById('wiz').classList.add('hide');document.getElementById('thanks').classList.remove('hide');document.querySelector('.band').classList.add('hide');document.getElementById('det').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('wiz').classList.add('hide');document.getElementById('thanks').classList.remove('hide');document.querySelector('.band').classList.add('hide');document.getElementById('filmbox').classList.add('hide');document.getElementById('det').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});
 }catch(x){err.classList.remove('hide');nextBtn.disabled=false}
 }
 function fixBi(){document.querySelectorAll('.bi').forEach(function(b){var a=b.querySelector('.ar'),x=b.querySelector('.x');if(!a||!x||b.closest('h1'))return;b.classList.toggle('st',a.textContent.length>34||x.textContent.length>40)})}
 new MutationObserver(fixBi).observe(document.body,{childList:true,subtree:true});
 review=function(){var a=ans(),r=ROLES[a.role];document.getElementById('rv').innerHTML='<div><b>الوظيفة<small>Role</small></b><span>'+r.ar+'<br>'+r.en+'</span></div>'};
-show(0);fixBi();
+show(0);window.__s=1;fixBi();
+function goForm(){var w=document.getElementById('wiz');window.scrollTo({top:Math.max(0,w.getBoundingClientRect().top+window.pageYOffset-10),behavior:'smooth'})}
+document.getElementById('apply').addEventListener('click',goForm);
+try{var FILM=ClusterFilm(document.getElementById('film'),{logo:document.querySelector('.top img').src,caption:false,onCaption:function(x){document.getElementById('filmcap').innerHTML=x},onCta:goForm});FILM.play()}catch(e){document.getElementById('film').style.display='none'}
 </script>
 </body></html>
