@@ -96,6 +96,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 .rvx.on{animation:none}
 .band .chips b{white-space:nowrap;font-size:13.5px;padding:5px 12px}.band .chips b .x{flex:0 0 auto}
 .film{display:grid;gap:12px}.filmcap{margin:0;min-height:3.4em;text-align:center;font-weight:700;font-size:18px;line-height:1.6}.filmcap b{color:var(--blue)}
+.nextbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px;text-align:center;display:grid;gap:12px}.nextbox p{margin:0;font-weight:600}.nextbox .x{display:block;direction:ltr;color:var(--muted);font-size:14.5px;font-weight:400}.lk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0}.lk a{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:10px;padding:9px 16px;font-weight:700;text-decoration:none;font-size:15px}
 .nat{margin:0;padding:16px 18px;list-style:none;display:grid;gap:12px;background:var(--soft);border-radius:12px}.nat li{position:relative;padding-inline-start:22px;font-weight:500}.nat li:before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:9px;height:9px;border-radius:3px;background:var(--blue)}
 .nofit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px 24px;text-align:center;display:grid;gap:10px}.nofit h2{margin:0;color:var(--blue);font-size:23px}.nofit p{margin:0;color:var(--muted)}.nofit .x{display:block;direction:ltr}
 </style>
@@ -117,7 +118,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 <div class="nav"><button type="button" class="btn sec hide" id="back"><span class="ar">السابق</span><span class="x">Back</span></button><button type="button" class="btn" id="next"><span class="ar">التالي</span><span class="x">Next</span></button></div>
 </form></div>
 <div id="nofit" class="nofit hide"><h2><span class="ar">شكرًا لاهتمامك</span><span class="x">Thank you for your interest</span></h2><p><span class="ar">الوظائف المتاحة حاليًا ميدانية بالكامل. سنسعد بتقديمك مرة أخرى عند توفر وظائف أخرى تناسبك.</span><span class="x">Our current openings are fully field based. We would be glad to hear from you again when other roles open.</span></p></div>
-<div id="thanks" class="thanks2 hide"><div class="ty"><img src="image.png" alt="Thank you"><div class="tt"><h2><span class="ar">شكرًا لك، تم استلام طلبك</span><span class="x">Thank you, we received your application</span></h2><p><span class="ar">سنراجع طلبك ونعاود التواصل معك قريبًا.</span><span class="x">We will review it and get back to you soon.</span></p></div></div></div>
+<div id="thanks" class="thanks2 hide"><div class="ty"><img src="image.png" alt="Thank you"><div class="tt"><h2><span class="ar">شكرًا لك، تم استلام طلبك</span><span class="x">Thank you, we received your application</span></h2><p><span class="ar">سنراجع طلبك ونعاود التواصل معك قريبًا.</span><span class="x">We will review it and get back to you soon.</span></p></div></div><div class="nextbox"><p><span class="ar">الخطوة القادمة: مقابلة أولى عبر الإنترنت للمرشحين المناسبين، ثم مقابلة شخصية.</span><span class="x">Next step: a first online interview for suitable candidates, then an in-person meeting.</span></p><p class="lk"><a href="https://clusterapp.net/" target="_blank" rel="noopener">الموقع الإلكتروني | Website</a><a href="https://www.linkedin.com/company/clusterintelligence/" target="_blank" rel="noopener">لينكدإن | LinkedIn</a></p></div></div>
 </main>
 <script src="role-film.js"></script>
 <script>
@@ -144,12 +145,13 @@ var STEPS=[
 {id:'email',t:'email',q:['البريد الإلكتروني','Email address'],auto:'email'},
 {id:'linkedin',t:'text',opt:1,q:['رابط حسابك على لينكدإن','LinkedIn profile link'],hint:['اختياري.','Optional.'],auto:'url',ltr:1},
 {id:'gov',t:'radio',grid:1,q:['محافظة الإقامة','Governorate of residence'],opts:GOV.map(function(g){return [g[0],g[0],g[1]]})},
+{id:'area',t:'text',q:['المدينة أو المنطقة (الحي)','City or area (district)'],hint:['مثال: سموحة، محرم بيه، العجمي','Example: Smouha, Moharram Bek, Agami'],auto:'address-level2'},
 {id:'years',t:'radio',q:['سنوات الخبرة في المبيعات أو المجالات المرتبطة بها','Years of experience in sales or related fields'],opts:O([['لا توجد خبرة سابقة','No prior experience'],['أقل من سنة','Less than 1 year'],['من سنة إلى 3 سنوات','1 to 3 years'],['من 3 إلى 5 سنوات','3 to 5 years'],['أكثر من 5 سنوات','More than 5 years']])},
 {id:'areas',t:'check',other:1,q:['مجالات خبرتك','Your areas of experience'],hint:['يمكنك اختيار أكثر من إجابة.','Select all that apply.'],opts:O([['مبيعات ميدانية','Field sales'],['زيارة الصيدليات أو المستشفيات أو الشركات','Visiting pharmacies, hospitals or companies'],['الدعاية الطبية','Medical representation'],['إدارة حسابات الموردين أو شركات التوزيع','Supplier or distributor account management'],['التعاقد مع موردين أو موزعين جدد','Signing new suppliers or distributors'],['متابعة التحصيلات','Collections follow-up'],['خدمة العملاء','Customer service'],['لا توجد خبرة سابقة','No prior experience'],['أخرى','Other']])},
 {id:'job',t:'text',when:function(a){return a.role!=='intern'},q:['الوظيفة الحالية أو الأخيرة','Current or most recent position'],hint:['المسمى الوظيفي واسم الجهة.','Job title and employer.'],auto:'organization-title'},
 {id:'istatus',t:'radio',when:function(a){return a.role==='intern'},q:['وضعك الحالي','Your current status'],opts:O([['طالب','Student'],['خريج جديد','Fresh graduate']])},
 {id:'iavail',t:'radio',when:function(a){return a.role==='intern'},q:['مدى تفرغك','Your availability'],opts:O([['دوام كامل','Full time'],['دوام جزئي','Part time']])},
-{id:'why',t:'area',q:['ما الذي يدفعك للتقدم لهذه الوظيفة؟','What motivates you to apply for this role?'],hint:['اكتب بإيجاز وبصراحة.','Please answer briefly and candidly.']},
+{id:'why',t:'area',opt:1,q:['ما الذي يدفعك للتقدم لهذه الوظيفة؟','What motivates you to apply for this role?'],hint:['اختياري. اكتب بإيجاز وبصراحة.','Optional. Please answer briefly and candidly.']},
 {id:'income',t:'radio',when:function(a){return a.role==='outdoor'},q:['يتكوّن الدخل من مرتب أساسي مع عمولة مفتوحة دون حد أقصى، أي أن دخلك يرتفع بحسب نتائجك. ما رأيك في هذا النظام؟','Compensation is a base salary plus uncapped commission, so your income grows with your results. How do you feel about this structure?'],opts:O([['موافق','Agree'],['لدي ملاحظات سأناقشها في المقابلة','I have comments to discuss at the interview'],['أحتاج إلى مزيد من التفاصيل','I need more details']])},
 {id:'fulltime',t:'radio',when:function(a){return a.role!=='intern'},q:['هل يمكنك العمل بدوام كامل دون أي ارتباط بعمل آخر؟','Can you work full time without any other job or business?'],opts:O(YN)},
 {id:'salary',t:'text',opt:1,when:function(a){return a.role!=='intern'},q:['المرتب الأساسي المتوقع شهريًا','Expected monthly base salary'],hint:['اختياري.','Optional.']},
@@ -182,7 +184,7 @@ document.getElementById('intro').classList.add('hide');
 document.getElementById('chips').innerHTML=r.chips.map(function(c){return '<b><span>'+c[0]+'</span><span class="x">'+c[1]+'</span></b>'}).join('');
 var dt=document.getElementById('det');
 if(r.tasks.length){dt.classList.remove('hide');var li=function(x){return '<li class="bi">'+bi(x[0],x[1])+'</li>'};
-document.getElementById('detb').innerHTML='<h3 class="bi">'+bi('المهام','Responsibilities')+'</h3><ul>'+r.tasks.map(li).join('')+'</ul><h3 class="bi">'+bi('المطلوب','Requirements')+'</h3><ul>'+r.req.map(li).join('')+'</ul><h3 class="bi">'+bi('ما نقدمه','What we offer')+'</h3><p class="bi">'+bi(r.why[0],r.why[1])+'</p>';}
+document.getElementById('detb').innerHTML='<h3 class="bi">'+bi('المهام','Responsibilities')+'</h3><ul>'+r.tasks.map(li).join('')+'</ul><h3 class="bi">'+bi('المطلوب','Requirements')+'</h3><ul>'+r.req.map(li).join('')+'</ul><h3 class="bi">'+bi('ما نقدمه','What we offer')+'</h3><p class="bi">'+bi(r.why[0],r.why[1])+'</p><h3 class="bi">'+bi('اعرف أكثر عن كلاستر','Learn more about Cluster')+'</h3><p class="lk"><a href="https://clusterapp.net/" target="_blank" rel="noopener">الموقع الإلكتروني | Website</a><a href="https://www.linkedin.com/company/clusterintelligence/" target="_blank" rel="noopener">لينكدإن | LinkedIn</a></p>';}
 else{dt.classList.add('hide')}
 }
 var M={req:['هذا الحقل مطلوب.','This field is required.'],pick:['يرجى اختيار إجابة.','Please select an answer.'],pick1:['يرجى اختيار إجابة واحدة على الأقل.','Please select at least one answer.'],mail:['يرجى إدخال بريد إلكتروني صحيح.','Please enter a valid email address.'],tel:['يرجى إدخال رقم هاتف صحيح.','Please enter a valid phone number.'],big:['حجم الملف أكبر من 4 ميجابايت. يرجى رفع ملف أصغر أو إضافة رابط.','The file is larger than 4 MB. Please upload a smaller file or add a link.']};
@@ -252,6 +254,7 @@ if(s.t==='check')d[s.id]=[].slice.call(form.querySelectorAll('input[name="'+s.id
 else if(s.t==='radio'){var c=form.querySelector('input[name="'+s.id+'"]:checked');d[s.id]=c?c.value:''}
 else if(s.t==='cv'){d.cvlink=document.getElementById('cvlink').value.trim()}
 else d[s.id]=els[i].querySelector('input,textarea,select').value.trim()});
+if(d.area){d.gov=d.gov+' - '+d.area}delete d.area;
 if(a.role==='intern'){d.job=[d.istatus,d.iavail].filter(Boolean).join('، ');delete d.istatus;delete d.iavail;delete d.ready}
 try{
 var cv=document.getElementById('cv').files[0];
